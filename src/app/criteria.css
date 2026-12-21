@@ -1,0 +1,208 @@
+/* Employer criteria and scenario evaluation (Case Forge). Reuses Poster People roles:
+   ink contours, white surfaces, pink primary action, fact-pill anatomy for verdicts. */
+.criteria-job-picker {
+  max-width: 420px;
+  margin-bottom: var(--gui-space-l);
+}
+.criteria-form,
+.criteria-summary {
+  margin-bottom: var(--gui-space-l);
+}
+.criteria-form h2,
+.criteria-summary h2 {
+  margin-bottom: var(--gui-space-xs);
+}
+.criteria-rows {
+  display: grid;
+  gap: var(--gui-space-s);
+  padding: 0;
+  list-style: none;
+}
+.criteria-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto auto;
+  gap: var(--gui-space-s);
+  align-items: center;
+}
+.criteria-row-number {
+  color: var(--gui-text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+.criteria-required {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+.criteria-actions-row,
+.criteria-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gui-space-xs);
+  align-items: center;
+}
+.criteria-suggestions {
+  margin-top: 6px;
+}
+.criteria-summary-head,
+.criteria-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--gui-space-s);
+}
+.criteria-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--gui-space-s);
+  padding: 0;
+  list-style: none;
+}
+.criteria-chips li {
+  padding: 3px 12px;
+  border-radius: 18px;
+  background: var(--gui-color-1-transparent);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.criteria-chip-note {
+  color: var(--gui-text-muted);
+}
+.criteria-simulation {
+  padding: var(--gui-space-s) var(--gui-space-m);
+  border-radius: var(--gui-radius-s);
+  background: var(--gui-surface-muted, #f4f1ec);
+  color: var(--gui-text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.criteria-group-heading {
+  font-size: var(--gui-text-l);
+  line-height: var(--gui-leading-l);
+}
+.criteria-card-name {
+  color: var(--gui-link);
+  font-size: var(--gui-text-l);
+  font-weight: 600;
+}
+.criteria-portal-score {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.criteria-results {
+  display: grid;
+  margin-top: var(--gui-space-m);
+  padding: 0;
+  list-style: none;
+  box-shadow: var(--gui-divider-top-shadow);
+}
+.criteria-results li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(120px, auto);
+  gap: var(--gui-space-s);
+  align-items: center;
+  padding: 10px 0;
+  box-shadow: var(--gui-divider-bottom-shadow);
+  font-size: 14px;
+}
+.criteria-results li:last-child {
+  box-shadow: none;
+}
+.criterion-status {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-self: start;
+  padding: 3px 12px;
+  border-radius: 18px;
+  color: var(--gui-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.criterion-status[data-verdict="ok"] {
+  background: var(--gui-success-transparent);
+}
+.criterion-status[data-verdict="nd"] {
+  background: var(--gui-warning-transparent);
+  box-shadow: inset 0 0 0 1px #e0c200;
+}
+.criterion-status[data-verdict="no"] {
+  background: var(--gui-error-transparent);
+}
+.criteria-evidence {
+  display: grid;
+  gap: var(--gui-space-s);
+  margin-bottom: var(--gui-space-l);
+}
+.criteria-evidence-list {
+  display: grid;
+  gap: var(--gui-space-s);
+  padding: 0;
+  list-style: none;
+}
+.criteria-evidence-item {
+  display: grid;
+  gap: 8px;
+  padding: var(--gui-space-m);
+  border-radius: var(--gui-radius-m);
+  box-shadow: var(--gui-edge-shadow);
+  background: var(--card);
+}
+.criteria-evidence-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.criteria-evidence-head h4 {
+  font-size: 17px;
+}
+.criteria-quote {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--gui-radius-s);
+  background: var(--gui-color-1-transparent);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.criteria-ask {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px dashed var(--gui-edge);
+  border-radius: var(--gui-radius-s);
+  font-size: 14px;
+}
+.criteria-review {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 700px) {
+  .criteria-row {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+  .criteria-row .criteria-required,
+  .criteria-row > button {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .criteria-results li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .criteria-results li > .record-caption {
+    grid-column: 1 / -1;
+  }
+  .criteria-portal-score {
+    align-items: flex-start;
+  }
+}

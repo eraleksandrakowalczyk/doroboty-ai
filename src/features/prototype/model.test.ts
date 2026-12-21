@@ -33,7 +33,7 @@ describe("coherent browser scenario", () => {
     };
     expect(() => transition(s, input, time)).toThrow("Zatwierdź");
     expect(() => transition(submitted(), { ...input, consent: true }, time)).toThrow("już wysłana");
-    expect(s.applications).toHaveLength(1);
+    expect(s.applications).toHaveLength(initialState().applications.length);
   });
   it("preserves approved sources while profile and notes evolve", () => {
     const s = submitted();
@@ -137,5 +137,73 @@ describe("coherent browser scenario", () => {
     expect(() =>
       transition(state, { type: "publish", job: { ...updated, salaryMin: 500, salaryMax: 1 } }),
     ).toThrow();
+  });
+});
+
+describe("employer criteria", () => {
+  const items = [
+    { id: "c1", text: "Wdrożony produkt z LLM", required: true },
+    { id: "c2", text: "Badania z użytkownikami", required: true },
+    { id: "c3", text: "Mierzy efekty swojej pracy", required: false },
+  ];
+  const karolina = () => as(initialState(), "employer-brightlabs");
+  const jobId = "20000000-0000-4000-8000-000000000001";
+  it("seeds ten applications for the scenario job and hides scenario applicants", () => {
+    const s = initialState();
+    expect(s.applications.filter((x) => x.jobId === jobId)).toHaveLength(10);
+    expect(s.people.filter((x) => x.listed === false)).toHaveLength(9);
+  });
+  it("saves 3-5 unique criteria for an own job only", () => {
+    const s = transition(karolina(), { type: "criteria", jobId, items });
+    expect(s.criteria).toEqual([{ jobId, items }]);
+    expect(() =>
+      transition(karolina(), { type: "criteria", jobId, items: items.slice(0, 2) }),
+    ).toThrow("od 3 do 5");
+    expect(() =>
+      transition(karolina(), {
+        type: "criteria",
+        jobId: "20000000-0000-4000-8000-000000000002",
+        items,
+      }),
+    ).toThrow("własnej firmy");
+    expect(() =>
+      transition(karolina(), {
+        type: "criteria",
+        jobId,
+        items: [...items, { id: "c4", text: "badania z użytkownikami", required: false }],
+      }),
+    ).toThrow("powtarzać");
+  });
+  it("records, toggles and prunes recruiter agreement", () => {
+    let s = transition(karolina(), { type: "criteria", jobId, items });
+    const review = {
+      type: "review" as const,
+      applicationId: "application-zofia",
+      criterionId: "c1",
+    };
+    s = transition(s, { ...review, agree: false });
+    expect(s.reviews).toEqual([
+      { applicationId: "application-zofia", criterionId: "c1", agree: false },
+    ]);
+    s = transition(s, { ...review, agree: null });
+    expect(s.reviews).toEqual([]);
+    s = transition(s, { ...review, agree: true });
+    s = transition(s, {
+      type: "criteria",
+      jobId,
+      items: [items[1], items[2], { id: "c9", text: "Swobodny angielski", required: false }],
+    });
+    expect(s.reviews).toEqual([]);
+    expect(() => transition(as(s, "candidate-anna"), { ...review, agree: true })).toThrow(
+      "pracodawcy",
+    );
+  });
+  it("loads saves created before criteria existed", () => {
+    const old: Partial<State> = initialState();
+    delete old.criteria;
+    delete old.reviews;
+    const parsed = stateSchema.parse(old);
+    expect(parsed.criteria).toEqual([]);
+    expect(parsed.reviews).toEqual([]);
   });
 });

@@ -1,0 +1,105 @@
+{
+  "jobId": "20000000-0000-4000-8000-000000000001",
+  "submittedAt": "2026-11-03T09:00:00.000Z",
+  "candidates": [
+    {
+      "id": "candidate-zofia",
+      "name": "Zofia Mazur",
+      "headline": "Product Manager · asystenci AI",
+      "location": "Warszawa",
+      "bio": "Fikcyjna kandydatka do scenariusza oceny według kryteriów.",
+      "cv": "Zofia Mazur — Product Manager\n2022–2026: asystent AI dla działu obsługi klienta oparty na modelu językowym (LLM), od prototypu do wdrożenia dla 30 tys. użytkowników.\nWspółpraca na co dzień z zespołem sześciu inżynierów i data scientistką.",
+      "answer": "Prowadziłam produkt, w którym model językowy podsumowuje rozmowy z klientami. Przed każdą większą zmianą robiłam wywiady z konsultantami, w sumie 18 rozmów. Mierzyłam czas obsługi zgłoszenia: po wdrożeniu spadł o 31%. Decyzje o ograniczeniach modelu podejmowałam razem z inżynierami.",
+      "score": 76,
+      "summary": "Doświadczenie z produktem opartym na LLM i badaniami z konsultantami."
+    },
+    {
+      "id": "candidate-piotr",
+      "name": "Piotr Lewandowski",
+      "headline": "Senior Product Manager · SaaS",
+      "location": "Kraków",
+      "bio": "Fikcyjny kandydat do scenariusza oceny według kryteriów.",
+      "cv": "Piotr Lewandowski — Senior Product Manager\n2020–2026: platforma SaaS dla księgowych. Wprowadzenie funkcji generatywnej AI do opisu faktur (GPT).\nPraca z dwoma zespołami inżynierów w Polsce i Niemczech.",
+      "answer": "Wprowadziłem do naszego produktu funkcję opartą na GPT, która proponuje opisy faktur. Testy z użytkownikami prowadziłem co dwa tygodnie na prototypach w Figmie. Wskaźnik akceptacji podpowiedzi wzrósł z 40% do 68%. Na co dzień ustalam priorytety z inżynierami i data scientistami.",
+      "score": 74,
+      "summary": "PM w SaaS z wdrożoną funkcją generatywnej AI."
+    },
+    {
+      "id": "candidate-julia",
+      "name": "Julia Kamińska",
+      "headline": "Product Owner · AI w e-commerce",
+      "location": "Wrocław",
+      "bio": "Fikcyjna kandydatka do scenariusza oceny według kryteriów.",
+      "cv": "Julia Kamińska — Product Owner\n2023–2026: wyszukiwarka produktów z modelem językowym w sklepie internetowym.\nKonwersja z wyszukiwarki +12%.",
+      "answer": "Odpowiadałam za wyszukiwarkę, w której LLM interpretuje zapytania klientów. Nie prowadziłam samodzielnie badań z użytkownikami, korzystałam z raportów zespołu UX. Mierzyłam konwersję z wyszukiwarki, która wzrosła o 12%.",
+      "score": 78,
+      "summary": "Produkt z LLM w e-commerce, badania po stronie zespołu UX."
+    },
+    {
+      "id": "candidate-kacper",
+      "name": "Kacper Wójcik",
+      "headline": "Product Manager · fintech",
+      "location": "Gdańsk",
+      "bio": "Fikcyjny kandydat do scenariusza oceny według kryteriów.",
+      "cv": "Kacper Wójcik — Product Manager\n2021–2026: aplikacja do budżetu domowego. Onboarding i automatyczne kategorie wydatków.\nWspółpraca z zespołem mobilnym (5 developerów).",
+      "answer": "Przeprojektowałem onboarding aplikacji do budżetu domowego. Przeprowadziłem 25 wywiadów z użytkownikami i trzy rundy testów prototypu. Odsetek osób kończących onboarding wzrósł z 52% do 71%. Pracowałem blisko z developerami mobilnymi przy każdej iteracji.",
+      "score": 75,
+      "summary": "Silne badania i metryki, bez wzmianki o produktach z AI."
+    },
+    {
+      "id": "candidate-natalia",
+      "name": "Natalia Dąbrowska",
+      "headline": "Technical Product Manager",
+      "location": "Poznań",
+      "bio": "Fikcyjna kandydatka do scenariusza oceny według kryteriów.",
+      "cv": "Natalia Dąbrowska — Technical Product Manager\n2022–2026: wewnętrzna platforma do budowy chatbotów na LLM dla zespołów sprzedaży.\nWcześniej 4 lata jako inżynierka backendu.",
+      "answer": "Zbudowałam wewnętrzną platformę, na której zespoły sprzedaży tworzą chatboty oparte na LLM. Wcześniej byłam inżynierką backendu, więc łatwo dogaduję się z zespołem technicznym. Platformę wdrożyliśmy w trzech działach.",
+      "score": 73,
+      "summary": "Mocna strona techniczna i LLM, brak opisu badań i wyników."
+    },
+    {
+      "id": "candidate-michal",
+      "name": "Michał Kaczmarek",
+      "headline": "Product Manager · edukacja online",
+      "location": "Łódź",
+      "bio": "Fikcyjny kandydat do scenariusza oceny według kryteriów.",
+      "cv": "Michał Kaczmarek — Product Manager\n2020–2026: platforma kursów online. Badania z kursantami i nauczycielami, rozwój ścieżek nauki.",
+      "answer": "Nie pracowałem jeszcze z modelami językowymi, ale chcę się tego nauczyć w tej roli. Prowadziłem badania z kursantami i nauczycielami, około 40 wywiadów rocznie. Mierzyłem ukończenie kursów, które wzrosło z 18% do 27%. Współpracowałem z inżynierami przy planowaniu kwartału.",
+      "score": 77,
+      "summary": "Doświadczony PM bez produktów z AI, silne badania."
+    },
+    {
+      "id": "candidate-ewa",
+      "name": "Ewa Zając",
+      "headline": "Product Manager",
+      "location": "Warszawa",
+      "bio": "Fikcyjna kandydatka do scenariusza oceny według kryteriów.",
+      "cv": "Ewa Zając — Product Manager\n2019–2026: rozwój produktów cyfrowych w agencji. Zarządzanie roadmapą i komunikacja z interesariuszami.",
+      "answer": "Jestem pasjonatką innowacji i wierzę, że sztuczna inteligencja zmienia sposób, w jaki tworzymy produkty. Łączę myślenie strategiczne z empatią i zawsze stawiam potrzeby klienta na pierwszym miejscu. Chętnie wniosę swoją energię i doświadczenie do Waszego zespołu.",
+      "score": 79,
+      "summary": "Ogólna odpowiedź bez konkretnych przykładów."
+    },
+    {
+      "id": "candidate-bartosz",
+      "name": "Bartosz Szymański",
+      "headline": "AI Product Manager · HR tech",
+      "location": "Katowice",
+      "bio": "Fikcyjny kandydat do scenariusza oceny według kryteriów.",
+      "cv": "Bartosz Szymański — AI Product Manager\n2023–2026: asystent rekrutera oparty na LLM, streszczanie CV.\nWspółpraca z zespołem ML i inżynierami frontendu.",
+      "answer": "Prowadzę asystenta rekrutera, który z pomocą LLM streszcza CV. Co miesiąc robię wywiady z rekruterami, żeby zrozumieć, gdzie streszczenie im pomaga, a gdzie przeszkadza. Planujemy wspólnie z inżynierami ML kolejne wersje modelu.",
+      "score": 72,
+      "summary": "LLM i badania z rekruterami, brak liczb o efektach."
+    },
+    {
+      "id": "candidate-agata",
+      "name": "Agata Pawlak",
+      "headline": "Product Manager · narzędzia dla zespołów",
+      "location": "Szczecin",
+      "bio": "Fikcyjna kandydatka do scenariusza oceny według kryteriów.",
+      "cv": "Agata Pawlak — Product Manager\n2021–2026: narzędzie do planowania zmian w sklepach. Wdrożenie modułu prognoz z modelem językowym do opisu anomalii.\nCodzienna praca z zespołem technicznym.",
+      "answer": "W moim produkcie dodaliśmy moduł, w którym LLM opisuje anomalie w grafikach pracy. Rozmawiałam z kierownikami sklepów w trakcie pilotażu, ale bez uporządkowanych badań. Liczba ręcznych poprawek grafiku spadła o 22%. Moduł budowałam razem z zespołem technicznym.",
+      "score": 75,
+      "summary": "LLM w narzędziu B2B, rozmowy z użytkownikami bez formalnych badań."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
+import scenario from "./data/criteria-scenario.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
 
 const id = z
@@ -72,6 +73,8 @@ const personSchema = profileSchema.extend({
   cv: text,
   exampleScore: z.number().int().min(0).max(100),
   exampleSummary: text,
+  /** Scenario-only applicants are hidden from the person picker. */
+  listed: z.boolean().optional(),
 });
 export const stages = [
   "submitted",
@@ -123,6 +126,14 @@ const applicationSchema = z.object({
     .min(1)
     .max(30),
 });
+export const MIN_CRITERIA = 3;
+export const MAX_CRITERIA = 5;
+const criterionSchema = z.object({ id, text: shortText, required: z.boolean() });
+const criteriaSetSchema = z.object({
+  jobId: id,
+  items: z.array(criterionSchema).min(1).max(MAX_CRITERIA),
+});
+const reviewSchema = z.object({ applicationId: id, criterionId: id, agree: z.boolean() });
 const draftSchema = z.object({
   candidateId: id,
   jobId: id,
@@ -140,6 +151,8 @@ export const stateSchema = z
     applications: z.array(applicationSchema).max(2000),
     saved: z.array(z.object({ candidateId: id, jobId: id })).max(5000),
     drafts: z.array(draftSchema).max(1000),
+    criteria: z.array(criteriaSetSchema).max(1000).default([]),
+    reviews: z.array(reviewSchema).max(20000).default([]),
   })
   .superRefine((s, ctx) => {
     const problem = (message: string) => ctx.addIssue({ code: "custom", message });
@@ -184,6 +197,12 @@ export const stateSchema = z
         if (after.at < before.at) problem("Invalid event order");
       }
     }
+    if (new Set(s.criteria.map((x) => x.jobId)).size !== s.criteria.length)
+      problem("Duplicate criteria");
+    for (const set of s.criteria) if (!jobs.has(set.jobId)) problem("Unknown criteria job");
+    const applicationIds = new Set(s.applications.map((x) => x.id));
+    for (const r of s.reviews)
+      if (!applicationIds.has(r.applicationId)) problem("Unknown reviewed application");
     for (const list of [s.saved, s.drafts]) {
       const pairs = new Set<string>();
       for (const item of list) {
@@ -213,17 +232,35 @@ export type Action =
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
   | { type: "withdraw"; applicationId: string }
   | { type: "publish"; job: z.infer<typeof jobSchema> }
-  | { type: "company"; name: string; description: string };
+  | { type: "company"; name: string; description: string }
+  | { type: "criteria"; jobId: string; items: z.infer<typeof criterionSchema>[] }
+  | { type: "review"; applicationId: string; criterionId: string; agree: boolean | null };
 
 export function initialState(): State {
   const state = stateSchema.parse({
     version: 1,
     activePersonId: null,
     ...marketplace,
-    people,
+    people: [
+      ...people,
+      ...scenario.candidates.map((c) => ({
+        id: c.id,
+        role: "candidate" as const,
+        name: c.name,
+        headline: c.headline,
+        bio: c.bio,
+        location: c.location,
+        cv: c.cv,
+        exampleScore: c.score,
+        exampleSummary: c.summary,
+        listed: false,
+      })),
+    ],
     applications: [],
     saved: [],
     drafts: [],
+    criteria: [],
+    reviews: [],
   });
   const bob = state.people.find((x) => x.id === "candidate-marek")!;
   const job = state.jobs[0];
@@ -244,7 +281,28 @@ export function initialState(): State {
     stage: "submitted",
     events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
   });
+  const scenarioJob = state.jobs.find((x) => x.id === scenario.jobId)!;
+  for (const c of scenario.candidates)
+    state.applications.push({
+      id: `application-${c.id.replace("candidate-", "")}`,
+      candidateId: c.id,
+      jobId: scenarioJob.id,
+      companyId: scenarioJob.companyId,
+      jobTitle: scenarioJob.title,
+      candidateName: c.name,
+      cv: c.cv,
+      answer: c.answer,
+      sourceNotes: "",
+      generatedAnswer: "",
+      score: c.score,
+      summary: c.summary,
+      stage: "submitted",
+      events: [{ stage: "submitted", at: scenario.submittedAt, note: "" }],
+    });
   return stateSchema.parse(state);
+}
+export function criteriaFor(state: State, jobId: string) {
+  return state.criteria.find((x) => x.jobId === jobId)?.items ?? [];
 }
 export function publishedJobs(state: State): JobWithCompany[] {
   return state.jobs
@@ -350,6 +408,43 @@ export function transition(
       s.companies.find((x) => x.id === p.companyId)!,
       { name: shortText.parse(action.name), description: text.parse(action.description) },
     );
+  } else if (action.type === "criteria") {
+    const p = employer();
+    const job = s.jobs.find((x) => x.id === action.jobId);
+    if (!job || job.companyId !== p.companyId) fail("Wybierz ofertę własnej firmy.");
+    const items = z
+      .array(criterionSchema)
+      .min(MIN_CRITERIA)
+      .max(MAX_CRITERIA)
+      .safeParse(action.items);
+    if (!items.success) return fail(`Wpisz od ${MIN_CRITERIA} do ${MAX_CRITERIA} kryteriów.`);
+    if (new Set(items.data.map((x) => x.text.toLocaleLowerCase("pl"))).size !== items.data.length)
+      fail("Kryteria nie mogą się powtarzać.");
+    s.criteria = s.criteria.filter((x) => x.jobId !== action.jobId);
+    s.criteria.push({ jobId: action.jobId, items: items.data });
+    const kept = new Set(items.data.map((x) => x.id));
+    const jobApplications = new Set(
+      s.applications.filter((x) => x.jobId === action.jobId).map((x) => x.id),
+    );
+    s.reviews = s.reviews.filter(
+      (r) => !jobApplications.has(r.applicationId) || kept.has(r.criterionId),
+    );
+  } else if (action.type === "review") {
+    const p = employer();
+    const application = s.applications.find((x) => x.id === action.applicationId);
+    if (!application || application.companyId !== p.companyId)
+      return fail("Nie znaleziono aplikacji.");
+    if (!criteriaFor(s, application.jobId).some((x) => x.id === action.criterionId))
+      fail("Nie znaleziono kryterium.");
+    s.reviews = s.reviews.filter(
+      (r) => !(r.applicationId === action.applicationId && r.criterionId === action.criterionId),
+    );
+    if (action.agree !== null)
+      s.reviews.push({
+        applicationId: action.applicationId,
+        criterionId: action.criterionId,
+        agree: action.agree,
+      });
   }
   return stateSchema.parse(s);
 }
