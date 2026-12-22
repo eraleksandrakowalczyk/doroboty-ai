@@ -3,6 +3,7 @@ import { initialState } from "./model";
 import {
   MAX_IMPORT_BYTES,
   parseState,
+  readExternalChange,
   readState,
   saveState,
   serializeState,
@@ -55,6 +56,22 @@ describe("browser persistence and recovery", () => {
     };
     expect(() => saveState(storage, initialState())).toThrow("Wyeksportuj");
     expect(storage.getItem()).toBe(old);
+  });
+  it("adopts another tab's save, keeps this tab's person and ignores its own save", () => {
+    const storage = memory();
+    const first = { ...initialState(), activePersonId: "candidate-anna" };
+    const lastRaw = saveState(storage, first);
+    expect(readExternalChange(storage, lastRaw, first)).toBeNull();
+    const saved = [{ candidateId: "candidate-marek", jobId: first.jobs[0].id }];
+    saveState(storage, { ...first, activePersonId: "candidate-marek", saved });
+    const change = readExternalChange(storage, lastRaw, first);
+    expect(change?.state.saved).toEqual(saved);
+    expect(change?.state.activePersonId).toBe("candidate-anna");
+    expect(change?.raw).toBe(storage.getItem(STORAGE_KEY));
+  });
+  it("reports another tab's unreadable save instead of adopting it", () => {
+    expect(() => readExternalChange(memory("{"), "old", initialState())).toThrow();
+    expect(readExternalChange(null, null, initialState())).toBeNull();
   });
   it("rejects invalid references and oversized files", () => {
     const s = initialState();

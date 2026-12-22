@@ -66,7 +66,7 @@ export function RecruitingApplication({ application }: { application: Applicatio
               <label htmlFor="recruiting-note">Notatka rekrutacyjna</label>
             </h3>
             <p className="record-caption" id="recruiting-note-hint">
-              Widoczna tylko pracodawcy w tym scenariuszu.
+              Widoczna tylko pracodawcy w tym scenariuszu. Nie wpisuj prawdziwych danych kandydatów.
             </p>
             <Textarea
               id="recruiting-note"

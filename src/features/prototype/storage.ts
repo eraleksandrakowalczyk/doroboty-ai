@@ -27,6 +27,7 @@ export function readState(storage: StoragePort | null) {
         "Zapis w przeglądarce jest niedostępny. Zmiany zachowasz przez eksport w ustawieniach.",
       blocked: false,
       original: null,
+      raw: null,
     };
   let raw: string | null = null;
   try {
@@ -36,6 +37,7 @@ export function readState(storage: StoragePort | null) {
       issue: "",
       blocked: false,
       original: null,
+      raw,
     };
   } catch {
     return {
@@ -44,9 +46,38 @@ export function readState(storage: StoragePort | null) {
         "Nie udało się odczytać zapisu. Dotychczasowe dane nie zostaną nadpisane. Pobierz je w ustawieniach, a następnie zaimportuj poprawny plik lub zresetuj scenariusz.",
       blocked: true,
       original: raw,
+      raw,
     };
   }
 }
+/**
+ * Returns the scenario saved by another tab since this tab last read or wrote it, or null
+ * when nothing changed. The person selected in this tab is kept. Throws on an unreadable save.
+ */
+export function readExternalChange(
+  storage: StoragePort | null,
+  lastRaw: string | null,
+  current: State,
+): { state: State; raw: string } | null {
+  let raw: string | null = null;
+  try {
+    raw = storage?.getItem(STORAGE_KEY) ?? null;
+  } catch {
+    return null;
+  }
+  if (raw === null || raw === lastRaw) return null;
+  const stored = parseState(raw);
+  const personExists = stored.people.some((person) => person.id === current.activePersonId);
+  return {
+    state: {
+      ...stored,
+      activePersonId:
+        current.activePersonId === null || personExists ? current.activePersonId : null,
+    },
+    raw,
+  };
+}
+/** Saves the scenario and returns the exact stored text. */
 export function saveState(storage: StoragePort | null, state: State) {
   if (!storage)
     throw new Error(
@@ -62,4 +93,5 @@ export function saveState(storage: StoragePort | null, state: State) {
       "Nie udało się zapisać zmian w przeglądarce. Wyeksportuj dane przed zamknięciem strony.",
     );
   }
+  return raw;
 }

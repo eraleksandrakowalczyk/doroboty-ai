@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import { DataReminder } from "@/components/data-reminder";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -139,6 +140,7 @@ export function EmployerJobEditor() {
     <>
       <PageTitle>{existing ? "Edytuj ofertę" : "Nowa oferta"}</PageTitle>
       <form className="prototype-form" onSubmit={publish}>
+        <DataReminder />
         <Field label="Nazwa stanowiska">
           <Input
             required

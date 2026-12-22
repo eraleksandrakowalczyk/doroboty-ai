@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
+import { DataReminder } from "@/components/data-reminder";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -206,6 +207,7 @@ function CriteriaForm({ jobId, onDone }: { jobId: string; onDone: () => void }) 
           to pokazuje.
         </p>
       </div>
+      <DataReminder />
       <ol className="criteria-rows">
         {rows.map((row, index) => (
           <li key={row.id} className="criteria-row">
